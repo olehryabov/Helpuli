@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerry Pulse 2026 — Полная Афиша</title>
+    <style>
+        :root {
+            --color-mike: #ff4757;
+            --color-siamsa: #2ed573;
+            --color-no14: #a29bfe;
+            --color-maddens: #ffa502;
+            --color-kerry: #1e90ff;
+            --color-other: #ff6b81;
+        }
+
+        body {
+            margin: 0;
+            background: #050507;
+            background-image: radial-gradient(circle at 50% 0%, #1a1a2e, transparent);
+            color: #f0f0f0;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .main-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 6px;
+            margin: 30px 0;
+            text-align: center;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #fff, #777);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* СЕТКА: 3 в ширину на ПК, 2 на телефоне */
+        .container {
+            display: grid;
+            width: 100%;
+            max-width: 1400px;
+            gap: 20px;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        @media (max-width: 1024px) { .container { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 650px) { .container { grid-template-columns: 1fr; } }
+
+        .venue-column {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 480px;
+            transition: 0.3s ease;
+        }
+
+        .venue-column:hover {
+            border-color: var(--v-color);
+            box-shadow: 0 0 30px var(--v-glow);
+            transform: translateY(-5px);
+        }
+
+        .venue-header {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--v-color);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .events-scroll {
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .events-scroll::-webkit-scrollbar { width: 4px; }
+        .events-scroll::-webkit-scrollbar-thumb { background: var(--v-color); border-radius: 10px; }
+
+        .event-row {
+            display: flex;
+            padding: 12px 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            align-items: center;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.2s;
+            border-radius: 10px;
+            margin-bottom: 5px;
+        }
+
+        .event-row:hover {
+            background: rgba(255, 255, 255, 0.08);
+            padding-left: 15px;
+        }
+
+        .ev-date { 
+            color: var(--v-color); 
+            font-weight: bold;
+            min-width: 65px; 
+            font-size: 0.75rem;
+        }
+
+        .ev-title { 
+            flex: 1; 
+            font-size: 0.9rem;
+            color: #ddd;
+            padding: 0 10px;
+        }
+
+        .ev-link-arrow { 
+            color: var(--v-color); 
+            font-weight: bold; 
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="main-title">KERRY 2026 LIVE</h1>
+
+    <div class="container" id="board"></div>
+
+    <script>
+        // ПОЛНАЯ БАЗА ДАННЫХ СО ВСЕМИ ИВЕНТАМИ И ССЫЛКАМИ
+        const allData = {
+            "Mike The Pies": {
+                url: "https://mikethepies.com/events/",
+                color: "var(--color-mike)",
+                glow: "rgba(255, 71, 87, 0.2)",
+                events: [
+                    { d: "09 Янв", t: "The Blizzards Live" },
+                    { d: "28 Янв", t: "Tommy Tiernan Comedy" },
+                    { d: "14 Фев", t: "Valentine's Indie Disco" },
+                    { d: "12 Мар", t: "Spring Rock Sessions" },
+                    { d: "28 Мар", t: "Post-Punk Night" },
+                    { d: "05 Апр", t: "Local Band Showcase" },
+                    { d: "15 Май", t: "Summer Kickoff Fest" },
+                    { d: "22 Июн", t: "Solstice Gig" },
+                    { d: "10 Авг", t: "Pre-Rose Festival" },
+                    { d: "15 Окт", t: "Halloween Rock" },
+                    { d: "12 Дек", t: "Xmas Party Bash" }
+                ]
+            },
+            "Siamsa Tíre": {
+                url: "https://siamsatire.com/events/",
+                color: "var(--color-siamsa)",
+                glow: "rgba(46, 213, 115, 0.2)",
+                events: [
+                    { d: "08 Янв", t: "The West's Awake: Folk" },
+                    { d: "22 Янв", t: "The Nutcracker Ballet" },
+                    { d: "15 Фев", t: "Trad Irish Music Night" },
+                    { d: "03 Мар", t: "Modern Dance Workshop" },
+                    { d: "10 Мар", t: "Celtic Step Dance" },
+                    { d: "25 Апр", t: "Drama Festival 2026" },
+                    { d: "12 Июн", t: "Summer Arts Expo" },
+                    { d: "15 Сен", t: "Autumn Orchestra" },
+                    { d: "01 Ноя", t: "Winter Theatre Play" }
+                ]
+            },
+            "No. 14 Tralee": {
+                url: "https://www.instagram.com/14tralee/",
+                color: "var(--color-no14)",
+                glow: "rgba(162, 155, 254, 0.2)",
+                events: [
+                    { d: "Пятницы", t: "Deep House Sessions" },
+                    { d: "Субботы", t: "Late Night Vinyl" },
+                    { d: "25 Янв", t: "Cocktail Masterclass" },
+                    { d: "14 Фев", t: "Valentine's Lounge" },
+                    { d: "17 Мар", t: "St. Patrick's Weekend" },
+                    { d: "01 Июн", t: "Summer Terrace Launch" },
+                    { d: "20 Авг", t: "Rose Afterparty" },
+                    { d: "31 Окт", t: "Ghost House DJ Set" }
+                ]
+            },
+            "Maddens Cafe": {
+                url: "https://www.instagram.com/maddenstralee/",
+                color: "var(--color-maddens)",
+                glow: "rgba(255, 165, 2, 0.2)",
+                events: [
+                    { d: "12 Янв", t: "Pottery & Espresso Class" },
+                    { d: "28 Янв", t: "Coffee Roasting Workshop" },
+                    { d: "10 Фев", t: "Acoustic Jazz Lunch" },
+                    { d: "22 Мар", t: "Poetry Slam Tralee" },
+                    { d: "15 Апр", t: "Vegan Cooking Class" },
+                    { d: "05 Май", t: "Art Exhibition Opening" },
+                    { d: "20 Сен", t: "Harvest Festival Tea" }
+                ]
+            },
+            "Discover Kerry": {
+                url: "https://www.discoverkerry.com/whats-on/",
+                color: "var(--color-kerry)",
+                glow: "rgba(30, 144, 255, 0.2)",
+                events: [
+                    { d: "Январь", t: "Arts Expo 2026" },
+                    { d: "15 Мар", t: "Kingdom of Food Fest" },
+                    { d: "12 Май", t: "Killarney Walking Fest" },
+                    { d: "01 Июл", t: "Ring of Kerry Charity" },
+                    { d: "15 Авг", t: "Puck Fair Events" },
+                    { d: "10 Окт", t: "Kerry Film Festival" }
+                ]
+            },
+            "Rose of Tralee": {
+                url: "https://www.roseoftralee.ie/",
+                color: "var(--color-other)",
+                glow: "rgba(255, 107, 129, 0.2)",
+                events: [
+                    { d: "15 Авг", t: "Street Carnival Begins" },
+                    { d: "18 Авг", t: "Selection Night: Live" },
+                    { d: "20 Авг", t: "The Grand Parade" },
+                    { d: "21 Авг", t: "Dome Party Night" },
+                    { d: "22 Авг", t: "Midnight Fireworks" },
+                    { d: "25 Авг", t: "Gala Ball: The Dome" }
+                ]
+            }
+        };
+
+        const board = document.getElementById('board');
+
+        for (const [venue, data] of Object.entries(allData)) {
+            const col = document.createElement('div');
+            col.className = 'venue-column';
+            col.style.setProperty('--v-color', data.color);
+            col.style.setProperty('--v-glow', data.glow);
+
+            col.innerHTML = `
+                <div class="venue-header">${venue}</div>
+                <div class="events-scroll">
+                    ${data.events.map(ev => `
+                        <a href="${data.url}" class="event-row" target="_blank">
+                            <span class="ev-date">${ev.d}</span>
+                            <span class="ev-title">${ev.t}</span>
+                            <span class="ev-link-arrow">›</span>
+                        </a>
+                    `).join('')}
+                </div>
+            `;
+            board.appendChild(col);
+        }
+    </script>
+</body>
+</html>
